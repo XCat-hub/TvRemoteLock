@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TvRemoteLock</string>
+    <string name="accessibility_service_label">TvRemoteLock 电视锁防护</string>
+    <string name="accessibility_service_description">仅用于在观看时长用完后显示锁屏遮罩并拦截遥控器按键。不读取屏幕内容，不上传任何输入。</string>
+    <string name="home_placeholder">TvRemoteLock 电视端（框架）</string>
+    <string name="setup_title">首次设置向导</string>
+    <string name="manage_title">管理</string>
+    <string name="notification_channel_name">观看时长防护</string>
+    <string name="notification_title">TvRemoteLock 正在运行</string>
+</resources>

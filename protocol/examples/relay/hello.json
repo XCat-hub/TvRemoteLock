@@ -1,0 +1,7 @@
+{
+  "type": "hello",
+  "deviceId": "3f2c9a1e-0000-4000-8000-000000000001",
+  "secret": "<secret>",
+  "appVersion": "0.1.0",
+  "protocolVersion": 1
+}

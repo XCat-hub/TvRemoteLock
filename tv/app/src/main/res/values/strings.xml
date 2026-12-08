@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TvRemoteLock</string>
+    <string name="accessibility_service_label">TvRemoteLock Protection</string>
+    <string name="accessibility_service_description">Used only to show the lock screen overlay and intercept remote keys when screen time ends. Does not read screen content or upload any input.</string>
+    <string name="home_placeholder">TvRemoteLock TV (Framework Skeleton)</string>
+    <string name="setup_title">First-Time Setup</string>
+    <string name="manage_title">Manage</string>
+    <string name="notification_channel_name">Screen Time Protection</string>
+    <string name="notification_title">TvRemoteLock is running</string>
+</resources>

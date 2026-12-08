@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "enabled": true,
+  "limitMinutes": 120,
+  "usedSeconds": 3600,
+  "bonusSeconds": 0,
+  "remainingSeconds": 3600,
+  "state": "unlocked",
+  "lockReason": null,
+  "protection": {
+    "accessibility": true,
+    "selfHeal": false
+  },
+  "deviceName": "Living Room TV",
+  "deviceTimeMs": 1796700000000
+}

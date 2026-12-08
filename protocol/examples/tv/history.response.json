@@ -1,0 +1,4 @@
+[
+  { "date": "2026-12-07", "usedSeconds": 5400, "limitMinutes": 60, "bonusSeconds": 1800 },
+  { "date": "2026-12-06", "usedSeconds": 7200, "limitMinutes": 120, "bonusSeconds": 0 }
+]

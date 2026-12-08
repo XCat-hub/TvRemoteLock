@@ -224,3 +224,19 @@ TvRemoteLock/
 ### 待定事项
 
 Creem 是否接受本产品、Creem 是否支持向所在地区打款、域名和客服邮箱、阶段 0 的验证设备、订阅价格与周期、服务端是否开源。
+
+## 2026-12-08 搭建三端框架与协议目录
+
+### 需求
+
+根据 `docs/implementation.md` 先把三部分（TV 端、手机客户端、服务端）及协议目录的框架搭起来，细节暂不落实。
+
+### 方案
+
+按文档第 3 到 7 节搭建四个目录的工程骨架、模块划分和占位入口，业务逻辑以 `TODO` 或 `501 not_implemented` 占位：
+
+- `protocol/`：电视接口（`tv-api.md`）、中继消息（`relay.md`）与示例 JSON（`examples/tv/`、`examples/relay/`）。
+- `tv/`：Android TV Kotlin 工程（原生 View、NanoHTTPD、OkHttp、最小 API 23），划分 `engine`、`command`、`storage`、`core`、`accessibility`、`lan`、`relay`、`ui` 包，声明无障碍服务、前台服务、开机接收器与 Leanback 清单配置，附 `LockEngine` 单元测试。
+- `mobile/`：Flutter Android 客户端工程，划分 `models`、`api`、`channel`、`discovery`、`storage`、`account`、`pages`（全部 8 个页面占位），配置 Android 局域网明文 HTTP 与网络权限，附 `ChannelSelector` 与启动烟雾测试。
+- `server/`：Node.js + TypeScript + Fastify + ws + SQLite 工程，搭建配置、建表脚本、限流、错误处理、账号/设备/中继/Creem 支付/网页路由与 WebSocket `/ws/device` 骨架，附订阅有效期判定单元测试。
+

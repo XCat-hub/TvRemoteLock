@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 占位横幅图（Leanback 桌面要求 320x180），正式美术资源后续替换 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="320dp"
+        android:height="180dp" />
+    <solid android:color="#FF1E3A5F" />
+</shape>
