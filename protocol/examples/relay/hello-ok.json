@@ -1,0 +1,6 @@
+{
+  "type": "hello_ok",
+  "bound": true,
+  "accountMask": "p***@example.com",
+  "serverTimeMs": 1796700000000
+}

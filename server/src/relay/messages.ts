@@ -1,4 +1,4 @@
-// 中继消息类型，见 protocol/relay.md 与 docs/implementation.md 4.7
+// Relay WebSocket message types, see protocol/relay.md and docs/implementation.md section 4.7
 
 export interface HelloMsg {
   type: 'hello';
@@ -6,6 +6,7 @@ export interface HelloMsg {
   secret: string;
   appVersion: string;
   protocolVersion: number;
+  deviceName?: string;
 }
 
 export interface ResponseMsg {
@@ -24,7 +25,7 @@ export interface GetBindCodeMsg {
   type: 'get_bind_code';
 }
 
-/** 电视 → 服务端 */
+/** TV -> Server */
 export type DeviceToServer = HelloMsg | ResponseMsg | StatusMsg | GetBindCodeMsg;
 
 export interface RequestMsg {
@@ -36,7 +37,7 @@ export interface RequestMsg {
   body: unknown;
 }
 
-/** 服务端 → 电视 */
+/** Server -> TV */
 export type ServerToDevice =
   | { type: 'hello_ok'; bound: boolean; accountMask: string | null; serverTimeMs: number }
   | { type: 'hello_error'; reason: string }

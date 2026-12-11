@@ -3,9 +3,127 @@
     <string name="app_name">TvRemoteLock</string>
     <string name="accessibility_service_label">TvRemoteLock Protection</string>
     <string name="accessibility_service_description">Used only to show the lock screen overlay and intercept remote keys when screen time ends. Does not read screen content or upload any input.</string>
-    <string name="home_placeholder">TvRemoteLock TV (Framework Skeleton)</string>
-    <string name="setup_title">First-Time Setup</string>
-    <string name="manage_title">Manage</string>
     <string name="notification_channel_name">Screen Time Protection</string>
     <string name="notification_title">TvRemoteLock is running</string>
+    <string name="notification_text">Screen time limit protection is active</string>
+
+    <!-- Common -->
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_backspace">Del</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+    <string name="unlimited">Unlimited</string>
+    <string name="duration_hm">%1$dh %2$dm</string>
+    <string name="duration_m">%1$dm</string>
+    <string name="duration_ms">%1$dm %2$ds</string>
+    <string name="duration_s">%1$ds</string>
+
+    <!-- Lock States -->
+    <string name="status_unlocked">Unlocked</string>
+    <string name="status_warning">Ending Soon</string>
+    <string name="status_locked_quota">Locked (Time Up)</string>
+    <string name="status_locked_manual">Locked by Parent</string>
+    <string name="status_paused">Paused (Master Switch Off)</string>
+
+    <!-- Warning Toast -->
+    <string name="warning_minutes_left_plural">Screen time ends in %1$d minutes</string>
+    <string name="warning_minutes_left_one">Screen time ends in 1 minute</string>
+
+    <!-- Lock Overlay -->
+    <string name="lock_reason_quota">Today\'s screen time is up</string>
+    <string name="lock_reason_manual">TV has been locked by parent</string>
+    <string name="lock_used_today">Watched today: %1$s</string>
+    <string name="lock_btn_parent_unlock">Parent Unlock</string>
+    <string name="lock_choose_action_title">Parent Verified</string>
+    <string name="lock_choose_action_subtitle">Choose extra viewing time or unlock</string>
+    <string name="lock_bonus_minutes">+%1$d min</string>
+    <string name="lock_btn_unlock_manual">Unlock Now</string>
+
+    <!-- PIN Input -->
+    <string name="pin_enter_title">Enter Parent PIN</string>
+    <string name="pin_enter_subtitle">Use remote number keys or D-pad (4 to 6 digits)</string>
+    <string name="pin_old_title">Enter Current PIN</string>
+    <string name="pin_new_title">Enter New PIN</string>
+    <string name="pin_confirm_title">Confirm New PIN</string>
+    <string name="pin_error_length">PIN must be 4 to 6 digits</string>
+    <string name="pin_error_mismatch">PINs do not match, please try again</string>
+    <string name="pin_error_wrong">Incorrect PIN (%1$d attempts remaining)</string>
+    <string name="pin_error_locked">Too many wrong attempts. Try again in %1$d seconds.</string>
+    <string name="pin_changed_toast">PIN updated. LAN devices will need to sign in again.</string>
+
+    <!-- Home -->
+    <string name="home_today_used">Watched Today</string>
+    <string name="home_today_remaining">Remaining Today</string>
+    <string name="home_daily_limit">Today\'s Limit: %1$s</string>
+    <string name="home_bonus_today">Bonus Today: +%1$s</string>
+    <string name="home_section_protection">Protection &amp; Network</string>
+    <string name="home_accessibility_label">Accessibility Protection</string>
+    <string name="home_accessibility_active">Active</string>
+    <string name="home_accessibility_inactive">Inactive — Lock screen cannot show</string>
+    <string name="home_self_heal_label">Auto Self-Heal</string>
+    <string name="home_self_heal_granted">Authorized</string>
+    <string name="home_self_heal_not_granted">Not Authorized (ADB)</string>
+    <string name="home_lan_label">LAN Address</string>
+    <string name="home_lan_starting">Starting…</string>
+    <string name="home_lan_no_network">No LAN network</string>
+    <string name="home_relay_label">Remote Control</string>
+    <string name="home_relay_disabled">Disabled</string>
+    <string name="home_relay_connecting">Connecting…</string>
+    <string name="home_relay_connected_bound">Connected (%1$s)</string>
+    <string name="home_relay_connected_unbound">Connected (Not bound)</string>
+    <string name="home_relay_disconnected">Disconnected (Reconnecting…)</string>
+    <string name="home_relay_auth_error">Auth Error (%1$s)</string>
+    <string name="home_btn_manage">Manage (PIN Required)</string>
+    <string name="home_btn_enable_protection">Open Accessibility Settings</string>
+
+    <!-- Setup Wizard -->
+    <string name="setup_title">First-Time Setup</string>
+    <string name="setup_step_indicator">Step %1$d of 3</string>
+    <string name="setup_step1_title">Set Parent PIN</string>
+    <string name="setup_step1_desc">Create a 4 to 6 digit PIN to protect settings and unlock the TV.</string>
+    <string name="setup_step1_confirm_desc">Enter the same PIN again to confirm.</string>
+    <string name="setup_step2_title">Enable Accessibility Protection</string>
+    <string name="setup_step2_disclosure">TvRemoteLock uses the Accessibility Service ONLY to display the lock screen and block remote buttons when screen time ends. It does NOT read screen content and does NOT upload any input.</string>
+    <string name="setup_step2_open_settings">Open Accessibility Settings</string>
+    <string name="setup_step2_adb_hint">On Android TV 13+ or to enable Auto Self-Heal, run via ADB from a computer:</string>
+    <string name="setup_step2_not_enabled_note">Protection is not active yet. You can still continue and enable it later in Manage.</string>
+    <string name="setup_step3_title">Connect Mobile App</string>
+    <string name="setup_step3_desc">Install the TvRemoteLock mobile app on your phone and connect to the same Wi-Fi / LAN network to set schedules and manage this TV.</string>
+    <string name="setup_step3_download_label">Mobile App Download:</string>
+    <string name="setup_step3_lan_label">This TV LAN Address:</string>
+    <string name="setup_btn_finish">Finish Setup</string>
+
+    <!-- Manage -->
+    <string name="manage_title">Manage</string>
+    <string name="manage_change_pin">Change Parent PIN</string>
+    <string name="manage_change_pin_desc">Update PIN and sign out all LAN devices</string>
+    <string name="manage_device_name">Device Name</string>
+    <string name="manage_device_name_hint">Enter TV name</string>
+    <string name="manage_relay_toggle">Remote Control (Internet Relay)</string>
+    <string name="manage_relay_toggle_desc">Allow control from outside your home network via relay server</string>
+    <string name="manage_binding_title">Account Binding</string>
+    <string name="manage_binding_bound">Bound to %1$s</string>
+    <string name="manage_binding_unbound">Not bound to any account</string>
+    <string name="manage_btn_get_bind_code">Get 6-Digit Bind Code</string>
+    <string name="manage_bind_code_waiting">Requesting bind code…</string>
+    <string name="manage_bind_code_expires">Enter this code in the mobile app · Expires in %1$s</string>
+    <string name="manage_bind_code_expired">Bind code expired. Request a new code.</string>
+    <string name="manage_btn_reconnect_relay">Reconnect Relay</string>
+    <string name="manage_btn_clear_local_bind">Reset Local Binding State</string>
+    <string name="manage_unbind_hint">To unbind from your account, remove this TV in the mobile app.</string>
+    <string name="manage_server_url">Relay Server URL</string>
+    <string name="manage_server_url_hint">https://tvremotelock.example.com</string>
+    <string name="manage_server_url_invalid">URL must start with https:// or http://</string>
+    <string name="manage_protection_title">Accessibility &amp; Self-Heal</string>
+    <string name="manage_protection_summary">Accessibility: %1$s · Self-Heal: %2$s</string>
+    <string name="setup_status_accessibility">Accessibility Protection: %1$s</string>
+    <string name="setup_status_self_heal">Auto Self-Heal: %1$s</string>
+    <string name="manage_btn_accessibility">Open Accessibility Settings</string>
+    <string name="manage_adb_label">ADB Self-Heal Command:</string>
+    <string name="manage_settings_unavailable">Cannot open Accessibility Settings on this device. Please use ADB.</string>
 </resources>

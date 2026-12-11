@@ -1,0 +1,4 @@
+{
+  "type": "hello_error",
+  "reason": "invalid_credentials"
+}

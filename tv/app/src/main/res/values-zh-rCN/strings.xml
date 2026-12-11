@@ -3,9 +3,127 @@
     <string name="app_name">TvRemoteLock</string>
     <string name="accessibility_service_label">TvRemoteLock 电视锁防护</string>
     <string name="accessibility_service_description">仅用于在观看时长用完后显示锁屏遮罩并拦截遥控器按键。不读取屏幕内容，不上传任何输入。</string>
-    <string name="home_placeholder">TvRemoteLock 电视端（框架）</string>
-    <string name="setup_title">首次设置向导</string>
-    <string name="manage_title">管理</string>
     <string name="notification_channel_name">观看时长防护</string>
     <string name="notification_title">TvRemoteLock 正在运行</string>
+    <string name="notification_text">观看时长限制防护已启动</string>
+
+    <!-- Common -->
+    <string name="btn_confirm">确认</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_back">返回</string>
+    <string name="btn_next">下一步</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_clear">清空</string>
+    <string name="btn_backspace">退格</string>
+    <string name="state_on">已开启</string>
+    <string name="state_off">已关闭</string>
+    <string name="unlimited">不限制</string>
+    <string name="duration_hm">%1$d 小时 %2$d 分钟</string>
+    <string name="duration_m">%1$d 分钟</string>
+    <string name="duration_ms">%1$d 分 %2$d 秒</string>
+    <string name="duration_s">%1$d 秒</string>
+
+    <!-- Lock States -->
+    <string name="status_unlocked">未锁定</string>
+    <string name="status_warning">即将到时</string>
+    <string name="status_locked_quota">已锁定（今日时长已用完）</string>
+    <string name="status_locked_manual">已锁定（家长手动锁定）</string>
+    <string name="status_paused">已暂停（总开关已关闭）</string>
+
+    <!-- Warning Toast -->
+    <string name="warning_minutes_left_plural">今日观看时间还剩 %1$d 分钟</string>
+    <string name="warning_minutes_left_one">今日观看时间还剩 1 分钟</string>
+
+    <!-- Lock Overlay -->
+    <string name="lock_reason_quota">今日观看时长已用完</string>
+    <string name="lock_reason_manual">家长已手动锁定电视</string>
+    <string name="lock_used_today">今日已观看：%1$s</string>
+    <string name="lock_btn_parent_unlock">家长解锁</string>
+    <string name="lock_choose_action_title">家长身份已验证</string>
+    <string name="lock_choose_action_subtitle">请选择加时分钟数或解除锁定</string>
+    <string name="lock_bonus_minutes">+%1$d 分钟</string>
+    <string name="lock_btn_unlock_manual">解除锁定</string>
+
+    <!-- PIN Input -->
+    <string name="pin_enter_title">请输入家长 PIN</string>
+    <string name="pin_enter_subtitle">可使用遥控器数字键或方向键输入（4 到 6 位数字）</string>
+    <string name="pin_old_title">请输入原 PIN</string>
+    <string name="pin_new_title">请输入新 PIN</string>
+    <string name="pin_confirm_title">请再次确认新 PIN</string>
+    <string name="pin_error_length">PIN 必须为 4 到 6 位数字</string>
+    <string name="pin_error_mismatch">两次输入的 PIN 不一致，请重新输入</string>
+    <string name="pin_error_wrong">PIN 错误（还可尝试 %1$d 次）</string>
+    <string name="pin_error_locked">连续输错次数过多，请 %1$d 秒后再试。</string>
+    <string name="pin_changed_toast">PIN 已修改，局域网设备需要重新登录。</string>
+
+    <!-- Home -->
+    <string name="home_today_used">今日已用</string>
+    <string name="home_today_remaining">今日剩余</string>
+    <string name="home_daily_limit">今日限额：%1$s</string>
+    <string name="home_bonus_today">今日加时：+%1$s</string>
+    <string name="home_section_protection">防护与网络状态</string>
+    <string name="home_accessibility_label">无障碍锁屏防护</string>
+    <string name="home_accessibility_active">已生效</string>
+    <string name="home_accessibility_inactive">未开启 — 无法弹出锁屏遮罩</string>
+    <string name="home_self_heal_label">自动自恢复</string>
+    <string name="home_self_heal_granted">已授权</string>
+    <string name="home_self_heal_not_granted">未授权（需 ADB）</string>
+    <string name="home_lan_label">局域网地址</string>
+    <string name="home_lan_starting">正在启动…</string>
+    <string name="home_lan_no_network">无局域网连接</string>
+    <string name="home_relay_label">外网远程控制</string>
+    <string name="home_relay_disabled">未开启</string>
+    <string name="home_relay_connecting">正在连接…</string>
+    <string name="home_relay_connected_bound">已连接（%1$s）</string>
+    <string name="home_relay_connected_unbound">已连接（未绑定账号）</string>
+    <string name="home_relay_disconnected">已断开（重连中…）</string>
+    <string name="home_relay_auth_error">认证失败（%1$s）</string>
+    <string name="home_btn_manage">管理（需验证 PIN）</string>
+    <string name="home_btn_enable_protection">前往开启无障碍服务</string>
+
+    <!-- Setup Wizard -->
+    <string name="setup_title">首次设置向导</string>
+    <string name="setup_step_indicator">第 %1$d 步 / 共 3 步</string>
+    <string name="setup_step1_title">设置家长 PIN</string>
+    <string name="setup_step1_desc">请设置 4 到 6 位数字密码，用于保护管理设置及在锁屏时解锁。</string>
+    <string name="setup_step1_confirm_desc">请再次输入相同的 PIN 以确认。</string>
+    <string name="setup_step2_title">开启无障碍防护</string>
+    <string name="setup_step2_disclosure">TvRemoteLock 仅使用无障碍服务在观看时间结束时显示锁屏遮罩并拦截遥控器按键。本应用不会读取屏幕内容，也不会上传任何输入信息。</string>
+    <string name="setup_step2_open_settings">打开无障碍设置</string>
+    <string name="setup_step2_adb_hint">在 Android TV 13+ 或需要开启自动自恢复时，请在电脑上执行以下 ADB 命令：</string>
+    <string name="setup_step2_not_enabled_note">无障碍服务尚未开启，你也可以先完成向导，稍后在管理界面中开启。</string>
+    <string name="setup_step3_title">连接手机客户端</string>
+    <string name="setup_step3_desc">请在手机上下载安装 TvRemoteLock 客户端，并与本电视连接同一 Wi-Fi / 局域网以设置每日时长规则。</string>
+    <string name="setup_step3_download_label">手机客户端下载网址：</string>
+    <string name="setup_step3_lan_label">本电视局域网地址：</string>
+    <string name="setup_btn_finish">完成设置</string>
+
+    <!-- Manage -->
+    <string name="manage_title">管理</string>
+    <string name="manage_change_pin">修改家长 PIN</string>
+    <string name="manage_change_pin_desc">修改后所有已登录的局域网设备将失效</string>
+    <string name="manage_device_name">设备名称</string>
+    <string name="manage_device_name_hint">请输入电视名称</string>
+    <string name="manage_relay_toggle">外网远程控制</string>
+    <string name="manage_relay_toggle_desc">开启后可通过中继服务器在外网远程管理电视</string>
+    <string name="manage_binding_title">账号绑定</string>
+    <string name="manage_binding_bound">已绑定：%1$s</string>
+    <string name="manage_binding_unbound">尚未绑定家长账号</string>
+    <string name="manage_btn_get_bind_code">获取 6 位绑定码</string>
+    <string name="manage_bind_code_waiting">正在申请绑定码…</string>
+    <string name="manage_bind_code_expires">请在手机客户端输入绑定码 · 剩余有效期 %1$s</string>
+    <string name="manage_bind_code_expired">绑定码已过期，请重新获取。</string>
+    <string name="manage_btn_reconnect_relay">重新连接中继</string>
+    <string name="manage_btn_clear_local_bind">重置本地绑定状态</string>
+    <string name="manage_unbind_hint">如需从账号解绑，请在手机客户端中移除本电视。</string>
+    <string name="manage_server_url">中继服务器地址</string>
+    <string name="manage_server_url_hint">https://tvremotelock.example.com</string>
+    <string name="manage_server_url_invalid">地址必须以 https:// 或 http:// 开头</string>
+    <string name="manage_protection_title">无障碍与自恢复防护</string>
+    <string name="manage_protection_summary">无障碍防护：%1$s · 自动自恢复：%2$s</string>
+    <string name="setup_status_accessibility">无障碍锁屏防护：%1$s</string>
+    <string name="setup_status_self_heal">自动自恢复：%1$s</string>
+    <string name="manage_btn_accessibility">打开无障碍设置</string>
+    <string name="manage_adb_label">ADB 自恢复授权命令：</string>
+    <string name="manage_settings_unavailable">当前设备无法直接跳转无障碍设置，请使用 ADB 开启。</string>
 </resources>

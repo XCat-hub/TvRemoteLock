@@ -240,3 +240,18 @@ Creem 是否接受本产品、Creem 是否支持向所在地区打款、域名�
 - `mobile/`：Flutter Android 客户端工程，划分 `models`、`api`、`channel`、`discovery`、`storage`、`account`、`pages`（全部 8 个页面占位），配置 Android 局域网明文 HTTP 与网络权限，附 `ChannelSelector` 与启动烟雾测试。
 - `server/`：Node.js + TypeScript + Fastify + ws + SQLite 工程，搭建配置、建表脚本、限流、错误处理、账号/设备/中继/Creem 支付/网页路由与 WebSocket `/ws/device` 骨架，附订阅有效期判定单元测试。
 
+## 2026-12-11 完成三端与协议完整实现（可发布状态）
+
+### 需求
+
+由三个子 Agent 并行完成 TV 端、手机端、Web 与服务端的全部功能开发、测试与发布构建，直到可发布状态。
+
+### 方案与产出
+
+- `protocol/`：补全 `tv-api.md`、`relay.md`，新增 `server-api.md` 与全部请求/应答及中继帧示例 JSON，确保三端严格一致。
+- `tv/`：完成 Android TV / Google TV 端全部模块（锁定引擎、SharedPreferences 三文件存储、纯 Kotlin 10 接口指令处理层、单调时钟计时器与 `specialUse` 前台核心服务、无障碍全屏遮罩/到时提醒/遥控器按键拦截、NanoHTTPD 局域网接口与 mDNS 广播、OkHttp WebSocket 中继客户端、遥控器友好向导/首页/管理界面、中英文多语言、Release R8 混淆与签名配置）。通过 19 项单元测试、`lintDebug` 零错误，产出 Debug 与 Release APK。
+- `mobile/`：完成 Flutter Android 客户端全部模块（协议模型与未知字段前向兼容、Android 原生 `NsdManager` + `multicast_dns` 局域网发现、`FlutterSecureStorage` 安全存储、局域网/外网通道自动选择、全部 10 个电视接口封装、账号与一次性票据外部浏览器跳转、不含任何支付代码与价格展示、全部 8 个页面与中英文多语言、Release 签名配置）。通过 `flutter analyze` 零问题、27 项单元/Widget 测试，产出 Debug 与 Release APK。
+- `server/`：完成 Node.js + TypeScript + Fastify + ws + SQLite 服务端与 Web 端全部模块（WAL 数据库与过期清理、scrypt 密码与限流、账号/会话/60s 一次性票据、设备注册与绑定、WebSocket `/ws/device` 中继与 90s 心跳、Creem 支付隔离适配器与 HMAC-SHA256 Webhook 验签、官网/隐私政策/服务条款/登录/订阅/返回共 6 个服务端渲染页面、CSRF/XSS 防护、Dockerfile 与生产部署文档）。通过 TypeScript 类型检查、生产构建与 14 项单元及端到端测试。
+- `docs/release.md`：新增发布前检查清单与三端构建、签名、部署指南。
+
+

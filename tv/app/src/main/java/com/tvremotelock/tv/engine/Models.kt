@@ -1,5 +1,8 @@
 package com.tvremotelock.tv.engine
 
+import java.util.Calendar
+import java.util.Locale
+
 // 电视接口数据结构，见 docs/implementation.md 4.5 与 protocol/tv-api.md
 
 enum class LockState(val wireName: String) {
@@ -47,3 +50,67 @@ data class HistoryEntry(
     val limitMinutes: Int?,
     val bonusSeconds: Int,
 )
+
+/**
+ * 持久化快照，用于 RuleStateStore 读写完整引擎状态。
+ */
+data class EngineSnapshot(
+    val rules: Rules = Rules(),
+    val manualLocked: Boolean = false,
+    val date: String = "",
+    val usedSeconds: Int = 0,
+    val bonusSeconds: Int = 0,
+    val history: List<HistoryEntry> = emptyList(),
+)
+
+/**
+ * 可注入时钟，使 LockEngine 在纯 JVM 单元测试中可精确控制日期与时间。
+ */
+interface EngineClock {
+    fun currentTimeMs(): Long
+    fun todayDate(): String
+    fun dayOfWeekIndex(): Int
+}
+
+object SystemEngineClock : EngineClock {
+    override fun currentTimeMs(): Long = System.currentTimeMillis()
+
+    override fun todayDate(): String {
+        val cal = Calendar.getInstance()
+        return formatDate(
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH) + 1,
+            cal.get(Calendar.DAY_OF_MONTH),
+        )
+    }
+
+    override fun dayOfWeekIndex(): Int {
+        val cal = Calendar.getInstance()
+        return calendarDayToMondayZero(cal.get(Calendar.DAY_OF_WEEK))
+    }
+
+    fun formatDate(year: Int, monthOneBased: Int, dayOfMonth: Int): String =
+        String.format(Locale.US, "%04d-%02d-%02d", year, monthOneBased, dayOfMonth)
+
+    /**
+     * Calendar.MONDAY(2)..SUNDAY(1) -> 0..6 (周一到周日)
+     */
+    fun calendarDayToMondayZero(calendarDayOfWeek: Int): Int =
+        (calendarDayOfWeek + 5) % 7
+
+    /**
+     * 将 YYYY-MM-DD 解析为周一=0..周日=6 的下标；解析失败返回 0。
+     */
+    fun dayOfWeekIndexForDate(date: String): Int {
+        val parts = date.split("-")
+        if (parts.size != 3) return 0
+        val year = parts[0].toIntOrNull() ?: return 0
+        val month = parts[1].toIntOrNull() ?: return 0
+        val day = parts[2].toIntOrNull() ?: return 0
+        val cal = Calendar.getInstance().apply {
+            clear()
+            set(year, month - 1, day)
+        }
+        return calendarDayToMondayZero(cal.get(Calendar.DAY_OF_WEEK))
+    }
+}

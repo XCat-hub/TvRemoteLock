@@ -6,20 +6,37 @@ export type SubscriptionStatus =
   | 'expired'
   | 'unpaid'
   | 'paused'
+  | 'refunded'
+  | 'disputed'
   | 'invalid';
 
-const GRACE_MS = 24 * 60 * 60 * 1000;
+export const SUBSCRIPTION_GRACE_MS = 24 * 60 * 60 * 1000;
 
 /**
- * 订阅有效的定义，见 docs/implementation.md 7.6：
- * 状态为生效中、试用中或已预约取消，并且当前时间早于“当前周期结束时间加 1 天”。
+ * A subscription is active if its status is active, trialing, or scheduled_cancel,
+ * and the current time is earlier than currentPeriodEnd + 24 hours grace period.
+ * Refunded, disputed, canceled, expired, unpaid, paused, or invalid statuses
+ * are immediately inactive.
+ *
+ * See docs/implementation.md section 7.6.
  */
 export function isSubscriptionActive(
-  status: SubscriptionStatus | null,
-  currentPeriodEndMs: number | null,
+  status: SubscriptionStatus | string | null | undefined,
+  currentPeriodEndMs: number | null | undefined,
   nowMs = Date.now(),
 ): boolean {
-  if (status === null || currentPeriodEndMs === null) return false;
-  if (status !== 'active' && status !== 'trialing' && status !== 'scheduled_cancel') return false;
-  return nowMs < currentPeriodEndMs + GRACE_MS;
+  if (!status || currentPeriodEndMs === null || currentPeriodEndMs === undefined) {
+    return false;
+  }
+  if (status !== 'active' && status !== 'trialing' && status !== 'scheduled_cancel') {
+    return false;
+  }
+  return nowMs < currentPeriodEndMs + SUBSCRIPTION_GRACE_MS;
+}
+
+/**
+ * Returns true if the subscription is scheduled to cancel at the end of the current period.
+ */
+export function isCancelScheduled(status: SubscriptionStatus | string | null | undefined): boolean {
+  return status === 'scheduled_cancel';
 }
